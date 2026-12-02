@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amigo Secreto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm Christmas gift exchange among friends
+   IDEA a paper gift tag tied to a wrapped present; each link is a sealed tag
+   PICTURE the participants as a row of hanging tags; on the reveal, a big present that opens
+   COLOUR white ground, Christmas red band, pine green, gold accent
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: red band with title, then form left and tags right; phone: title, form, tags stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100f);--ink:light-dark(#241615,#f7efe9);--soft:light-dark(#6d5a57,#bba9a4);--red:light-dark(#c8102e,#d8283f);--redd:light-dark(#9c0b22,#a3152b);--green:light-dark(#0e5a3a,#3aa877);--gold:#e9b23a;--panel:light-dark(#fbf6f3,#201918);--line:light-dark(#eadfd9,#3b302e);--tag:light-dark(#fffaf0,#2a2220)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1180px;margin:0 auto}
+.top{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);position:relative;overflow:hidden}
+.top h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.top p{margin:.6rem 0 0;max-width:56ch;font-size:17px;opacity:.95}
+.top svg{position:absolute;right:0;top:0;height:100%;width:min(46vw,520px);opacity:.9;pointer-events:none}
+.top .inner{position:relative;z-index:1}
+.grid{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+h2{font-size:28px;font-weight:800;margin-bottom:.8rem}
+label{display:block;font-weight:700;margin:.9rem 0 .3rem}
+label small{font-weight:600;color:var(--soft)}
+input,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
+input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--gold) 60%,transparent);border-color:var(--gold)}
+textarea{min-height:210px;resize:vertical;line-height:1.6}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--green);color:#fff;font-size:18px;min-height:54px;padding:0 28px}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--soft)}
+.btn.wa{background:#1f9d55;color:#fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:active{transform:translateY(1px)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:1.2rem}
+.note{color:var(--soft);font-size:14px;margin:.4rem 0 0}
+.err{color:var(--red);font-weight:700;margin:.6rem 0 0}
+.count{font-weight:800;color:var(--green)}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px 14px;margin-top:.4rem}
+.tag{position:relative;background:var(--tag);border:1.5px solid var(--line);border-radius:10px 10px 14px 14px;padding:26px 16px 16px;clip-path:polygon(18% 0,82% 0,100% 14%,100% 100%,0 100%,0 14%)}
+.tag::before{content:"";position:absolute;left:50%;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tag .who{font:800 22px/1.1 "Baloo 2",sans-serif;text-align:center;margin:6px 0 2px}
+.tag .st{text-align:center;font-size:13px;color:var(--soft);margin-bottom:12px}
+.tag .b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tag.done .st{color:var(--green);font-weight:700}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--soft)}
+.empty svg{width:120px;height:auto;display:block;margin:0 auto 10px}
+details{margin-top:1rem}
+summary{cursor:pointer;font-weight:700;color:var(--soft)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+/* reveal */
+.rev{display:grid;gap:clamp(18px,3vw,36px);align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gift{width:100%;max-width:440px;margin:0 auto;display:block;cursor:pointer;background:none;border:0;padding:0}
+.gift svg{width:100%;height:auto;display:block;overflow:visible}
+.lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 170px}
+.open .lid{transform:translate(70px,-120px) rotate(24deg)}
+.card{background:var(--tag);border:2px solid var(--gold);border-radius:20px;padding:clamp(20px,3vw,34px);text-align:center;transform:scale(.8);opacity:0;transition:.6s .35s}
+.open .card{transform:none;opacity:1}
+.card .big{font-size:clamp(44px,8vw,76px);font-weight:800;color:var(--red);overflow-wrap:anywhere}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.facts span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.hint{font-size:19px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:9}
+@media(prefers-reduced-motion:reduce){.lid,.card{transition:none}}
+@media(max-width:600px){.gift{max-width:300px}.top svg{opacity:.35}.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band top">
+  <svg viewBox="0 0 520 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M40 0 Q120 90 230 40 T420 70 T520 30"/></g>
+    <g id="flakes" fill="#fff" fill-opacity=".22"></g>
+    <g transform="translate(300 96)"><rect x="0" y="40" width="150" height="120" rx="8" fill="#0e5a3a"/><rect x="-8" y="20" width="166" height="34" rx="6" fill="#127048"/><rect x="62" y="20" width="26" height="140" fill="#e9b23a"/><path d="M75 20 C40 -20 10 10 75 20 C140 10 110 -20 75 20Z" fill="none" stroke="#e9b23a" stroke-width="10"/></g>
+  </svg>
+  <div class="inner">
+    <h1 id="headT">Amigo Secreto</h1>
+    <p id="headP">Escreva os nomes, sorteie e mande para cada pessoa o link dela. Ninguém vê o resultado dos outros, nem quem organizou.</p>
+  </div>
+</header>
+
+<main id="org" class="band">
+  <div class="inner grid">
+    <form class="panel" id="f" autocomplete="off">
+      <h2>1. Quem participa</h2>
+      <label for="ev">Nome do evento <small>(opcional)</small></label>
+      <input id="ev" placeholder="Ex.: Natal da família">
+      <div class="row2">
+        <div><label for="val">Valor do presente <small>(opcional)</small></label><input id="val" placeholder="Ex.: R$ 50"></div>
+        <div><label for="dt">Data da troca <small>(opcional)</small></label><input id="dt" placeholder="Ex.: 24/12"></div>
+      </div>
+      <label for="names">Participantes <small>(um nome por linha)</small></label>
+      <textarea id="names" spellcheck="false"></textarea>
+      <p class="note" id="cnt"></p>
+      <p class="err" id="err" hidden></p>
+      <div class="actions">
+        <button class="btn main" type="submit">Sortear</button>
+        <button class="btn ghost" type="button" id="clr">Limpar</button>
+      </div>
+      <details>
+        <summary>Recebeu um código em vez de link?</summary>
+        <label for="codeIn">Cole o código aqui</label>
+        <input id="codeIn" placeholder="s3f0a…">
+        <div class="actions"><button class="btn ghost sm" type="button" id="codeGo">Abrir meu amigo secreto</button></div>
+      </details>
+    </form>
+
+    <section>
+      <h2>2. Envie o link de cada um</h2>
+      <div id="out"></div>
+      <details id="adv" hidden>
+        <summary>Endereço usado nos links</summary>
+        <label for="base">Os links começam com</label>
+        <input id="base">
+        <p class="note">Só mude se for publicar esta página em outro endereço.</p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<main id="rev" class="band" hidden>
+  <div class="inner rev" id="revBox">
+    <button class="gift" id="gift" type="button" aria-label="Abrir o presente">
+      <svg viewBox="0 0 400 380">
+        <ellipse cx="200" cy="362" rx="150" ry="14" fill="#000" fill-opacity=".12"/>
+        <rect x="70" y="180" width="260" height="180" rx="10" fill="#c8102e"/>
+        <rect x="70" y="180" width="130" height="180" rx="10" fill="#9c0b22" fill-opacity=".35"/>
+        <rect x="182" y="180" width="36" height="180" fill="#e9b23a"/>
+        <g class="lid">
+          <rect x="54" y="140" width="292" height="50" rx="8" fill="#d8283f"/>
+          <rect x="54" y="176" width="292" height="14" fill="#000" fill-opacity=".12"/>
+          <rect x="182" y="140" width="36" height="50" fill="#f2c45a"/>
+          <path d="M200 140 C150 70 90 110 200 140 C310 110 250 70 200 140Z" fill="none" stroke="#e9b23a" stroke-width="16" stroke-linejoin="round"/>
+          <circle cx="200" cy="138" r="13" fill="#f2c45a"/>
+        </g>
+      </svg>
+    </button>
+    <div>
+      <h1 style="font-size:clamp(36px,5vw,52px)" id="hi">Olá!</h1>
+      <p class="hint" id="hint">Toque no presente para descobrir quem você tirou.</p>
+      <div class="card" id="card" aria-live="polite">
+        <div style="font-weight:700;color:var(--soft)">Você tirou</div>
+        <div class="big" id="who"></div>
+        <div class="facts" id="facts"></div>
+        <p class="note" style="margin-top:14px">Shhh! Não conte para ninguém.</p>
+      </div>
+      <div class="actions"><a class="btn ghost sm" id="mine" href="#">Fazer outro sorteio</a></div>
+    </div>
+  </div>
+  <div class="inner" id="bad" hidden>
+    <div class="empty"><h2>Link inválido</h2><p>Este link parece incompleto. Peça para quem organizou mandar de novo, copiando o link inteiro.</p><a class="btn ghost sm" href="#">Ir para o sorteio</a></div>
+  </div>
+</main>
+
+<script>
+{
+const ART='https://claude.ai/artifact/P1dJFtJWM5FoSw26y6pHxY';
+const K='amigo-secreto-natal';
+const $=id=>document.getElementById(id);
+const SAMPLE=['Ana','Bruno','Carla','Diego','Fernanda','Gabriel'];
+let state={ev:'',val:'',dt:'',names:SAMPLE.join('\n'),result:null,sent:{}};
+
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let h='s';b.forEach((x,i)=>{h+=((x^K.charCodeAt(i%K.length)^((i*7)&255))&255).toString(16).padStart(2,'0')});return h};
+const dec=s=>{s=(s||'').trim().replace(/^.*#/,'');if(!/^s([0-9a-f]{2})+$/i.test(s))return null;const h=s.slice(1);const b=new Uint8Array(h.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16)^K.charCodeAt(i%K.length)^((i*7)&255);try{const o=JSON.parse(new TextDecoder().decode(b));return o&&o.g&&o.r?o:null}catch(e){return null}};
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const save=()=>{try{localStorage.setItem('amigo-secreto',JSON.stringify(state))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem('amigo-secreto'));if(s&&typeof s.names==='string')state=Object.assign(state,s)}catch(e){}};
+
+const inFrame=()=>{try{return window.top!==window}catch(e){return true}};
+const defBase=()=>(inFrame()&&ART)?ART:location.href.split('#')[0];
+const base=()=>($('base').value.trim()||defBase()).split('#')[0];
+
+const list=()=>$('names').value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean);
+
+function count(){
+  const n=list().length;
+  $('cnt').innerHTML=n?`<span class="count">${n}</span> ${n===1?'pessoa':'pessoas'}`:'Nenhum nome ainda';
+}
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+
+function link(p){return base()+'#'+p.code}
+function waText(p){
+  const ev=state.result.ev?` do ${state.result.ev}`:'';
+  return `Oi, ${p.g}! O sorteio do amigo secreto${ev} já foi feito. Abra este link para ver quem você tirou (é só seu, não mostre para ninguém):\n${link(p)}`;
+}
+
+function render(){
+  const r=state.result,out=$('out');
+  $('adv').hidden=!r;
+  if(!r){
+    out.innerHTML=`<div class="empty"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 10h80l12 14v58H8V24z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 50h40M46 64h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Depois do sorteio, cada participante ganha uma etiqueta aqui com o link pessoal dele.</div>`;
+    return;
+  }
+  const sent=state.sent||{};
+  out.innerHTML=`<p class="note" style="margin:0 0 14px">Sorteio feito com <b>${r.pairs.length}</b> pessoas. Mande a cada um <b>só o link dele</b>. Os links não mostram o resultado para você.</p><div class="tags">${r.pairs.map((p,i)=>`<div class="tag${sent[i]?' done':''}"><div class="who">${esc(p.g)}</div><div class="st">${sent[i]?'Link enviado':'Ainda não enviado'}</div><div class="b"><button class="btn ghost sm" data-copy="${i}" type="button">Copiar link</button><a class="btn wa sm" data-wa="${i}" href="https://wa.me/?text=${encodeURIComponent(waText(p))}" target="_blank" rel="noopener">WhatsApp</a></div><details><summary style="font-size:13px">Código</summary><div class="code">${p.code}</div></details></div>`).join('')}</div><div class="actions"><button class="btn ghost sm" id="redo" type="button">Sortear de novo</button></div>`;
+}
+
+function draw(e){
+  e.preventDefault();
+  const names=list(),err=$('err');err.hidden=true;
+  const low=names.map(n=>n.toLowerCase());
+  const dup=names.find((n,i)=>low.indexOf(n.toLowerCase())!==i);
+  if(names.length<3){err.textContent='Coloque pelo menos 3 nomes.';err.hidden=false;return}
+  if(dup){err.textContent=`O nome "${dup}" aparece duas vezes. Use sobrenome ou inicial para diferenciar.`;err.hidden=false;return}
+  if(state.result&&!state.confirmRedo){
+    state.confirmRedo=true;err.textContent='Já existe um sorteio. Sortear de novo invalida os links antigos. Clique em Sortear outra vez para confirmar.';err.hidden=false;return;
+  }
+  state.confirmRedo=false;
+  const order=names.map((n,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+  const to={};order.forEach((g,k)=>to[g]=order[(k+1)%order.length]);
+  const ev=$('ev').value.trim(),val=$('val').value.trim(),dt=$('dt').value.trim();
+  const id=rnd(1e9).toString(36);
+  state.result={ev,pairs:names.map((g,i)=>({g,code:enc({g,r:names[to[i]],e:ev,v:val,d:dt,i:id})}))};
+  state.sent={};
+  save();render();
+  if(innerWidth<820)$('out').scrollIntoView({behavior:'smooth'});
+}
+
+async function copy(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}
+}
+
+$('out').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]'),w=e.target.closest('[data-wa]');
+  if(e.target.id==='redo'){state.result&&($('err').hidden=true);state.confirmRedo=false;draw({preventDefault(){}});return}
+  if(c){const i=+c.dataset.copy;const ok=await copy(link(state.result.pairs[i]));toast(ok?'Link copiado':'Não deu para copiar: use o código abaixo');if(ok){state.sent[i]=1;save();render()}}
+  if(w){state.sent[+w.dataset.wa]=1;save();setTimeout(render,50)}
+});
+
+$('f').addEventListener('submit',draw);
+$('names').addEventListener('input',()=>{state.names=$('names').value;count();save()});
+['ev','val','dt'].forEach(k=>$(k).addEventListener('input',()=>{state[k]=$(k).value;save()}));
+$('clr').addEventListener('click',()=>{state={ev:'',val:'',dt:'',names:'',result:null,sent:{}};['ev','val','dt','names'].forEach(k=>$(k).value='');$('err').hidden=true;count();save();render();$('names').focus()});
+$('base').addEventListener('input',()=>render());
+$('codeGo').addEventListener('click',()=>{const v=$('codeIn').value.trim().replace(/^.*#/,'');if(dec(v))location.hash=v;else toast('Código inválido')});
+
+function showReveal(o){
+  $('org').hidden=true;$('rev').hidden=false;
+  const ok=!!o;$('revBox').hidden=!ok;$('bad').hidden=ok;
+  $('headT').textContent='Amigo Secreto';
+  $('headP').textContent=ok&&o.e?o.e:'Seu sorteio chegou.';
+  if(!ok)return;
+  $('revBox').classList.remove('open');
+  $('hi').textContent=`Olá, ${o.g}!`;
+  $('who').textContent=o.r;
+  const f=[];if(o.v)f.push('Valor: '+o.v);if(o.d)f.push('Troca: '+o.d);
+  $('facts').innerHTML=f.map(x=>`<span>${esc(x)}</span>`).join('');
+  $('hint').hidden=false;
+}
+$('gift').addEventListener('click',()=>{$('revBox').classList.add('open');$('hint').hidden=true});
+
+function route(){
+  const h=location.hash.slice(1);
+  if(h&&h.startsWith('s')){showReveal(dec(h));return}
+  $('org').hidden=false;$('rev').hidden=true;
+  $('headP').textContent='Escreva os nomes, sorteie e mande para cada pessoa o link dela. Ninguém vê o resultado dos outros, nem quem organizou.';
+}
+
+const fl=$('flakes');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+fl.innerHTML=Array.from({length:26},()=>`<circle cx="${(r()*520).toFixed(0)}" cy="${(r()*260).toFixed(0)}" r="${(2+r()*5).toFixed(1)}"/>`).join('');
+
+load();
+$('ev').value=state.ev||'';$('val').value=state.val||'';$('dt').value=state.dt||'';$('names').value=state.names;
+$('base').value=defBase();
+count();render();route();
+addEventListener('hashchange',route);
+}
+</script>
+
+</html>
